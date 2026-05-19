@@ -1,0 +1,14 @@
+archive.tar
+backup.tar.gz
+data.txt
+day3
+day9
+devops_day3
+filename
+files.txt
+index.html
+log.txt
+names.txt
+owner_test
+practice
+test.txt
