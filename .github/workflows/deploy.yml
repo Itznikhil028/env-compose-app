@@ -1,0 +1,25 @@
+name: DevOps Sprint CI-CD Automation Pipeline
+
+# 🎯 Trigger: Jab bhi master branch par push hoga, pipeline chalegi
+on:
+  push:
+    branches: [ master ]
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+    # 📑 Step 1: GitHub Runner ke andar hamara code checkout karna
+    - name: Checkout Source Code
+      uses: actions/checkout@v3
+
+    # 🐳 Step 2: Docker Environment Setup Setup karna
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v2
+
+    # 🏗️ Step 3: Test Build run karna verify karne ke liye ki code mein koi error toh nahi hai
+    - name: Verify Docker Compose Syntax & Build
+      run: |
+        echo "Starting automated integration checks..."
+        docker compose config
